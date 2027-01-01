@@ -13,3 +13,12 @@ maven = "3"
 idiomatic_version_file_enable_tools = ["node", "java", "go"]
 # Keep `go install` binaries in ~/go/bin
 go.set_gobin = false
+
+[tasks.system-update]
+alias = "su"
+description = "Update Homebrew packages and mise tools"
+run = [
+  "brew update",
+  "brew upgrade",
+  "mise upgrade",
+]
