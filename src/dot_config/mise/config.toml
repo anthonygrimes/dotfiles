@@ -1,0 +1,15 @@
+[tools]
+node = "lts"
+java = "temurin-25"
+go = "latest"
+gradle = "9"
+maven = "3"
+
+[settings]
+# Read versions from existing project files, which override the defaults above:
+#   node: .node-version, .nvmrc, package.json
+#   java: .java-version, .sdkmanrc
+#   go:   .go-version, go.mod, go.work
+idiomatic_version_file_enable_tools = ["node", "java", "go"]
+# Keep `go install` binaries in ~/go/bin
+go.set_gobin = false

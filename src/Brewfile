@@ -1,4 +1,7 @@
+tap "anthonygrimes/tap"
 tap "hashicorp/tap"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
 # Simple, modern, secure file encryption
 brew "age"
 # Automate deployment, configuration, and upgrading
@@ -13,14 +16,22 @@ brew "gh"
 brew "gnupg"
 # Task is a task runner/build tool that aims to be simpler and easier to use
 brew "go-task"
+# Fast linters runner for Go
+brew "golangci-lint"
 # Improved top (interactive process viewer)
 brew "htop"
 # Clone of ls with colorful output, file type icons, and more
 brew "lsd"
-# AI coding agent, built for the terminal
-brew "opencode"
+# Manages Node, Java, Go, Gradle and Maven versions
+brew "mise"
+# Run projects in Lima VMs, away from the host
+brew "anthonygrimes/tap/paddock", trusted: true
 # Terraform
 brew "hashicorp/tap/terraform", trusted: true
+# Command-line tool for sharing terminal over the web
+brew "ttyd"
+# Your CLI home video recorder
+brew "vhs"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Application launcher and productivity software
@@ -39,12 +50,12 @@ cask "docker-desktop"
 cask "firefox"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Game development engine
+cask "godot"
 # Web browser
 cask "google-chrome"
 # JetBrains tools manager
 cask "jetbrains-toolbox"
-# Window snapping tool
-cask "rectangle-pro"
 # Terminal multiplexer with persistent sessions
 cask "rex-app"
 # Word processing software with a typewriter style

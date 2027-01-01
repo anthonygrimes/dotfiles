@@ -9,12 +9,17 @@ tl = tag -l
 bl = branch -a
 rl = remote -v
 cm = commit -m
-c = checkout
-cb = checkout -b
+c = switch
+cb = switch -c
 rh = reset --hard
 p = pull
 pr = pull --rebase
 mm = merge main
+w = worktree
+wl = worktree list
+wa = worktree add
+wr = worktree remove
+wp = worktree prune
 
 [color]
 branch = auto
@@ -44,6 +49,7 @@ format = ssh
 
 [gpg "ssh"]
 program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+allowedSignersFile = ~/.ssh/allowed_signers
 
 [commit]
 gpgsign = true
@@ -52,7 +58,7 @@ gpgsign = true
 algorithm = histogram
 
 [help]
-autocorrect = true
+autocorrect = prompt
 
 [log]
 date = iso8601
@@ -79,7 +85,7 @@ rebase = true
 autoStash = true
 
 [url "git@github.com:"]
-insteadOf = "https://github.com/"
+pushInsteadOf = "https://github.com/"
 
 [user]
 name = {{ .git.name }}

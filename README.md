@@ -1,94 +1,59 @@
 # github.com/anthonygrimes/dotfiles
 
-My dotfiles, managed with [chezmoi](https://www.chezmoi.io).
+Home to my dotfiles, designed to be idempotent and applied periodically or on a fresh machine.
 
-## Getting started
+## Installation Steps
 
-This project manages the following:
-- zsh
-- git config
-- ssh config
-- 1Password ssh key vault
-- Tasks via taskfile
-- Claude settings
-- Homebrew
-
-### Prerequisites
-
-This project makes use of [templating](https://www.chezmoi.io/user-guide/templating/) and requires that some data be provided before you are able to apply your changes.
-
-This can be done within your `~/.config/chezmoi/chezmoi.toml` file where the contents resembles:
-
-```
-[data.onepass]
-    sshvault = ""
-
-[data.git]
-    name = ""
-    email = ""
-    signingkey = ""
-```
-
-### Initialise, inspect and apply
-
-To get started using my dotfiles you can run the following:
+### 1. Install Homebrew
 
 ```shell
-chezmoi init anthonygrimes
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-To inspect the changes you can run the following:
+### 2. Install chezmoi and 1Password
 
 ```shell
-chezmoi diff
+brew install chezmoi
+brew install --cask 1password
 ```
 
-If you're happy with the changes you can run the following to apply the changes:
+### 3. Setup 1Password SSH Agent
+
+Sign in to 1Password and turn on its SSH agent under Settings > Developer.
+Make a note of the ssh vault name and public key you wish to use.
+
+### 4. Pull down and apply dotfiles
+
+Apply the dotfiles, which also installs everything in the [Brewfile](src/Brewfile) and
+the [mise config](src/dot_config/mise/config.toml):
 
 ```shell
-chezmoi apply
+chezmoi init --apply anthonygrimes
 ```
 
-## Usage
+### 5. Sign into `gh` cli
 
-For full usage information, please consult the [official docs](https://www.chezmoi.io).
+Open a new terminal and run `gh auth login`, choosing SSH as the protocol.
 
-### Adding a new file to manage
+### 6. Check SSH configuration
 
-To add new files for chezmoi to manage you can run the following:
+Run `ssh -T git@github.com`, and verify the right user is returned.
 
-```shell
-chezmoi add ~/{file_to_manage}
-```
+### 7. Do application specific settings and logins
 
-### Editing a file under management
+See anything noted in the [Brewfile](src/Brewfile) not configured above.
 
-To edit a file that chezmoi manages you can run the following:
+## Everyday use
 
-```shell
-chezmoi edit ~/{file_to_manage}
-```
+| Command                 | What it does                                                                        |
+|-------------------------|-------------------------------------------------------------------------------------|
+| `chezmoi update`        | Pull the latest changes and apply them                                              |
+| `chezmoi diff`          | Preview what would change                                                           |
+| `chezmoi apply`         | Apply changes, installing packages and tools if the Brewfile or mise config changed |
+| `chezmoi edit ~/{file}` | Edit a managed file                                                                 |
+| `chezmoi add ~/{file}`  | Start managing a file                                                               |
 
-You may optionally navigate to the chezmoi source directory and edit the file directly, to do so you can run the following:
+Machine-specific shell settings go in `~/.zshrc.local`, which is not managed.
 
-```shell
-chezmoi cd
-
-// whatever commands you wish to make changes, or open in your editor of choice
-```
-
-### Applying changes
-
-To apply changes for files which have changed you can run the following:
-
-```shell
-chezmoi apply
-```
-
-### Seeing what is managed with Chezmoi
-
-To see what chezmoi is managing you can run the following:
-
-```shell
-chezmoi managed
-```
+See the [chezmoi docs](https://www.chezmoi.io/user-guide/command-overview/) for everything else.
