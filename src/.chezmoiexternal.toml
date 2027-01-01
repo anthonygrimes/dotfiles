@@ -1,0 +1,4 @@
+# No refreshPeriod, as oh-my-zsh handles its own updates
+[".oh-my-zsh"]
+    type = "git-repo"
+    url = "https://github.com/ohmyzsh/ohmyzsh.git"

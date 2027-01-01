@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+
+# Runs again when the contents behind these hashes change
+# Brewfile: {{ include "Brewfile" | sha256sum }}
+# mise: {{ include "dot_config/mise/config.toml" | sha256sum }}
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew bundle install --no-upgrade --file="$HOME/Brewfile"
+mise install

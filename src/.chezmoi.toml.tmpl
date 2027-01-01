@@ -1,0 +1,7 @@
+[data.onepass]
+    sshvault = {{ promptStringOnce . "onepass.sshvault" "1Password SSH vault" | quote }}
+
+[data.git]
+    name = {{ promptStringOnce . "git.name" "Git name" | quote }}
+    email = {{ promptStringOnce . "git.email" "Git email" | quote }}
+    signingkey = {{ promptStringOnce . "git.signingkey" "Public SSH signing key" | quote }}
