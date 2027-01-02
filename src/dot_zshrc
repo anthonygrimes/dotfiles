@@ -5,6 +5,9 @@ ZSH_THEME="simple"
 zstyle ':omz:update' mode auto
 zstyle ':omz:update' frequency 7
 
+# 1Password is the SSH agent, so skip the plugin's slow gpgconf check
+zstyle ':omz:plugins:gpg-agent' ssh-support no
+
 plugins=(gpg-agent)
 
 source $ZSH/oh-my-zsh.sh
@@ -17,9 +20,6 @@ alias l='lsd -l'
 alias la='lsd -a'
 alias lla='lsd -la'
 alias lt='lsd --tree'
-
-# gobin configuration
-export PATH="$PATH:$HOME/go/bin"
 
 # mise configuration
 eval "$(mise activate zsh)"

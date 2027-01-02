@@ -8,13 +8,19 @@ d = !"git diff-index --quiet HEAD -- || clear; git --no-pager diff --patch-with-
 tl = tag -l
 bl = branch -a
 rl = remote -v
+a = add
+aa = add .
 cm = commit -m
+ca = commit --amend
+can = commit --amend --no-edit
 c = switch
 cb = switch -c
 rh = reset --hard
-p = pull
-pr = pull --rebase
+pl = pull
+pf = push --force-with-lease --force-if-includes
 mm = merge main
+# Delete local branches already merged into origin/main
+bc = !"git fetch --prune origin && git for-each-ref --format='%(refname:short)' --merged=origin/main refs/heads | grep -vxF -e main -e \"$(git branch --show-current)\" | while read -r b; do git branch -D \"$b\"; done"
 w = worktree
 wl = worktree list
 wa = worktree add
@@ -80,6 +86,9 @@ followTags = true
 
 [pull]
 rebase = true
+
+[fetch]
+prune = true
 
 [rebase]
 autoStash = true

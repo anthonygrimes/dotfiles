@@ -1,0 +1,64 @@
+name: On PR
+
+on:
+  pull_request:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: on-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install tools
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install actionlint chezmoi shellcheck zsh
+          echo "$HOMEBREW_PREFIX/bin" >> "$GITHUB_PATH"
+      - name: Lint workflows
+        run: actionlint
+      - name: Check Brewfile
+        run: brew bundle list --all --file=src/Brewfile
+      - name: Render dotfiles
+        run: |
+          mkdir "$RUNNER_TEMP/home"
+          chezmoi init \
+            --source "$GITHUB_WORKSPACE" \
+            --config "$RUNNER_TEMP/chezmoi.toml" \
+            --config-path "$RUNNER_TEMP/chezmoi.toml" \
+            --promptString "1Password SSH vault=ci,Git name=ci,Git email=ci@example.com,Public SSH signing key=ssh-ed25519 ci"
+          chezmoi apply \
+            --source "$GITHUB_WORKSPACE" \
+            --config "$RUNNER_TEMP/chezmoi.toml" \
+            --persistent-state "$RUNNER_TEMP/chezmoistate.boltdb" \
+            --destination "$RUNNER_TEMP/home" \
+            --exclude scripts,externals
+      - name: Check rendered dotfiles
+        run: |
+          cd "$RUNNER_TEMP/home"
+          zsh -n .zprofile
+          zsh -n .zshrc
+          git config --file .gitconfig --list
+          jq empty .claude/settings.json
+      - name: Check install script
+        run: |
+          chezmoi execute-template \
+            --source "$GITHUB_WORKSPACE" \
+            --config "$RUNNER_TEMP/chezmoi.toml" \
+            < src/run_onchange_after_install-packages.sh.tmpl > "$RUNNER_TEMP/install-packages.sh"
+          shellcheck "$RUNNER_TEMP/install-packages.sh"
