@@ -16,9 +16,11 @@ go.set_gobin = false
 
 [tasks.system-update]
 alias = "su"
-description = "Update Homebrew packages and mise tools"
+description = "Update Homebrew packages and mise tools, then clean up"
 run = [
   "brew update",
   "brew upgrade",
   "mise upgrade",
+  "brew autoremove",
+  "brew cleanup",
 ]

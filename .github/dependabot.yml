@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    cooldown:
+      default-days: 7
+    pull-request-branch-name:
+      template: '{prefix}/{name}'
+      prefix: 'deps'
+      word-separator: '-'
+      branch-name-case: 'lowercase'
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      actions-minor-and-patch:
+        patterns: ['*']
+        update-types:
+          - 'minor'
+          - 'patch'

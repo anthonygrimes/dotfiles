@@ -53,7 +53,7 @@ See anything noted in the [Brewfile](src/Brewfile) not configured above.
 | `chezmoi apply`         | Apply changes, installing packages and tools if the Brewfile or mise config changed |
 | `chezmoi edit ~/{file}` | Edit a managed file                                                                 |
 | `chezmoi add ~/{file}`  | Start managing a file                                                               |
-| `mise run su`           | Upgrade Homebrew packages and mise tools                                            |
+| `mise run su`           | Upgrade Homebrew packages and mise tools, then remove unused dependencies and files |
 
 Machine-specific shell settings go in `~/.zshrc.local`, which is not managed.
 
